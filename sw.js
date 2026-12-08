@@ -1,6 +1,6 @@
 /* Taccuino beta – service worker: l'app funziona offline dopo la prima apertura.
    A ogni nuova versione cambia VERSION: il telefono scarica i file nuovi e l'app propone "Aggiorna". */
-const VERSION = 'youcoach-0.1.2';
+const VERSION = 'youcoach-0.1.3';
 const FILES = [
   './', './index.html', './manifest.webmanifest',
   './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png', './icons/apple-touch-icon.png', './icons/favicon-64.png', './icons/logo-mark.png',
