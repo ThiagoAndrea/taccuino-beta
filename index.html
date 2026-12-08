@@ -265,9 +265,16 @@ button.card:hover{border-color:var(--ink2)}
 .upd{position:fixed;left:50%;transform:translateX(-50%);top:calc(10px + env(safe-area-inset-top,0px));z-index:70;background:var(--ink);color:var(--bg);border-radius:12px;padding:8px 8px 8px 14px;display:flex;align-items:center;gap:10px;font-weight:600;font-size:15px;box-shadow:0 6px 18px rgba(0,0,0,.25);max-width:92vw}
 .upd button{background:var(--bib);color:var(--bibInk);border:0;border-radius:9px;min-height:40px;padding:0 14px;font-weight:700}
 @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+#splash{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:var(--bg);transition:opacity .35s ease}
+#splash img{width:112px;height:112px;animation:splashIn .5s cubic-bezier(.2,.8,.2,1) both}
+#splash .sp-name{font-family:var(--fb);font-weight:700;font-size:22px;letter-spacing:-.01em;color:var(--ink);animation:splashIn .5s .08s cubic-bezier(.2,.8,.2,1) both}
+#splash.out{opacity:0;pointer-events:none}
+@keyframes splashIn{from{opacity:0;transform:scale(.88)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){#splash img,#splash .sp-name{animation:none}}
 </style>
 </head>
 <body>
+<div id="splash" role="status" aria-label="Caricamento di Taccuino"><img src="icons/logo-mark.png" alt=""><span class="sp-name">Taccuino</span></div>
 <div id="root"></div>
 <div id="ov"></div>
 <div id="toast" aria-live="polite"></div>
@@ -1724,7 +1731,9 @@ A.tipNext = () => { S.tipI++; showTips(); };
 A.setTheme = d => { S.theme = d.k; applyTheme(); save(); renderOv(); };
 A.tipSkip = () => { S.tipsOff = true; save(); clearTip(); toast('Guida disattivata. Puoi riattivarla da Squadra › Rivedi la guida.'); };
 
-load().then(() => { applyTheme(); render(); if (D && D.demo && !S.seenIntro) openOv({ k:'intro' }); }).catch(e => { logErr(e); D = null; render(); });
+const SPLASH_T0 = Date.now();
+function hideSplash(){ const sp = document.getElementById('splash'); if (!sp) return; setTimeout(() => { sp.classList.add('out'); setTimeout(() => sp.remove(), 400); }, Math.max(0, 900 - (Date.now() - SPLASH_T0))); }
+load().then(() => { applyTheme(); render(); hideSplash(); if (D && D.demo && !S.seenIntro) openOv({ k:'intro' }); }).catch(e => { logErr(e); D = null; render(); hideSplash(); });
 </script>
 </body>
 </html>
